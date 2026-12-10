@@ -1,27 +1,38 @@
-import { createContext, useContext } from 'react';
+import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
+import type { Lang } from '@/types';
+import { LanguageContext } from '@/context/languageContextStore';
 
-export type Lang = 'pt-BR' | 'en';
-
-interface LanguageContextValue {
-  lang: Lang;
+function getInitialLang(): Lang {
+  if (typeof window === 'undefined') return 'pt-BR';
+  return window.location.pathname.startsWith('/en') ? 'en' : 'pt-BR';
 }
 
-const LanguageContext = createContext<LanguageContextValue>({ lang: 'pt-BR' });
-
 interface LanguageProviderProps {
-  lang: Lang;
   children: ReactNode;
 }
 
-export function LanguageProvider({ lang, children }: LanguageProviderProps) {
+export function LanguageProvider({ children }: LanguageProviderProps) {
+  const [lang, setLangState] = useState<Lang>(getInitialLang);
+
+  const setLang = (next: Lang) => {
+    setLangState(next);
+    if (typeof window !== 'undefined') {
+      const targetPath = next === 'en' ? '/en' : '/';
+      if (window.location.pathname !== targetPath) {
+        window.history.replaceState({}, '', `${targetPath}${window.location.hash}`);
+      }
+      document.documentElement.lang = next;
+    }
+  };
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
   return (
-    <LanguageContext.Provider value={{ lang }}>
+    <LanguageContext.Provider value={{ lang, setLang }}>
       {children}
     </LanguageContext.Provider>
   );
-}
-
-export function useLanguage(): LanguageContextValue {
-  return useContext(LanguageContext);
 }

@@ -2,93 +2,75 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─────────────────────────────────────────
-   CSS Custom Properties (Design Tokens)
-───────────────────────────────────────── */
 :root {
-  --bg: #0A1420;
-  --panel: #101E2E;
-  --panel-2: #0D1826;
-  --line: #1E3348;
-  --line-soft: #16293B;
-  --text: #E8EEF2;
-  --text-muted: #7C93A8;
-  --text-dim: #4E6479;
-  --teal: #4FD1C5;
-  --teal-dim: #2B5C57;
-  --amber: #F5A623;
-  --amber-dim: #6B4A16;
+  --bg-canvas: 6 14 26;
+  --bg-surface: 11 23 39;
+  --bg-elevated: 17 34 56;
+  --border-subtle: rgba(155, 176, 196, 0.16);
+  --border-strong: rgba(155, 176, 196, 0.34);
+  --text-primary: 237 242 247;
+  --text-muted: 155 176 196;
+  --accent: 52 234 200;
+  --accent-hover: 99 245 219;
+  --accent-ink: 4 18 24;
+  --status-amber: 245 185 66;
 }
 
-/* ─────────────────────────────────────────
-   Base Reset
-───────────────────────────────────────── */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 html {
   font-size: 16px;
+  scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  scroll-behavior: smooth;
+  background-color: rgb(var(--bg-canvas));
 }
 
 body {
-  background-color: var(--bg);
-  color: var(--text);
+  margin: 0;
+  background-color: rgb(var(--bg-canvas));
+  color: rgb(var(--text-primary));
   font-family: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  line-height: 1.65;
-  overflow: hidden; /* Slide deck — no vertical scroll on body */
+  line-height: 1.6;
+  overflow-x: hidden;
 }
 
-/* ─────────────────────────────────────────
-   Custom Scrollbar (inside slide overflow)
-───────────────────────────────────────── */
-::-webkit-scrollbar {
-  width: 4px;
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
-::-webkit-scrollbar-track {
-  background: var(--panel-2);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--line);
-  border-radius: 2px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--teal-dim);
-}
-
-/* ─────────────────────────────────────────
-   Focus Ring (Accessibility)
-───────────────────────────────────────── */
 :focus-visible {
-  outline: 2px solid var(--teal);
+  outline: 2px solid rgb(var(--accent));
   outline-offset: 2px;
 }
 
-/* ─────────────────────────────────────────
-   Selection
-───────────────────────────────────────── */
 ::selection {
-  background-color: var(--teal-dim);
-  color: var(--text);
+  background-color: rgba(52, 234, 200, 0.24);
+  color: rgb(var(--text-primary));
 }
 
-/* ─────────────────────────────────────────
-   Animations
-───────────────────────────────────────── */
-@keyframes fade-in-up {
+.cta-glow {
+  box-shadow: 0 0 28px rgba(52, 234, 200, 0.24);
+}
+
+.cta-glow:hover {
+  box-shadow: 0 0 36px rgba(52, 234, 200, 0.38);
+}
+
+.hero-mesh-bg {
+  background-image:
+    radial-gradient(circle at 74% 46%, rgba(52, 234, 200, 0.1) 0%, rgba(11, 23, 39, 0.35) 38%, rgba(6, 14, 26, 0) 70%),
+    radial-gradient(circle at 86% 24%, rgba(245, 185, 66, 0.08) 0%, rgba(6, 14, 26, 0) 45%);
+}
+
+@keyframes hero-reveal {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -96,49 +78,92 @@ body {
   }
 }
 
-@keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+@keyframes packet-flow {
+  from {
+    stroke-dashoffset: 64;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
-@keyframes pulse-teal {
-  0%, 100% { box-shadow: 0 0 6px var(--teal); }
-  50% { box-shadow: 0 0 12px var(--teal), 0 0 20px var(--teal-dim); }
+@keyframes packet-flow-reverse {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 64;
+  }
 }
 
-.animate-fade-in-up {
-  animation: fade-in-up 0.5s ease both;
+@keyframes core-pulse {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
-.animate-fade-in {
-  animation: fade-in 0.4s ease both;
+.hero-enter {
+  animation: hero-reveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Stagger children */
-.animate-stagger > *:nth-child(1) { animation-delay: 0ms; }
-.animate-stagger > *:nth-child(2) { animation-delay: 80ms; }
-.animate-stagger > *:nth-child(3) { animation-delay: 160ms; }
-.animate-stagger > *:nth-child(4) { animation-delay: 240ms; }
-.animate-stagger > *:nth-child(5) { animation-delay: 320ms; }
-.animate-stagger > *:nth-child(6) { animation-delay: 400ms; }
-
-/* ─────────────────────────────────────────
-   Background Grid Pattern
-───────────────────────────────────────── */
-.bg-grid {
-  background-image:
-    linear-gradient(var(--line-soft) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
-  background-size: 48px 48px;
+.hero-enter-delay-1 {
+  animation: hero-reveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) 70ms both;
 }
 
-/* ─────────────────────────────────────────
-   Teal Glow Utility
-───────────────────────────────────────── */
-.glow-teal {
-  box-shadow: 0 0 6px var(--teal);
+.hero-enter-delay-2 {
+  animation: hero-reveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
 }
 
-.glow-amber {
-  box-shadow: 0 0 6px var(--amber);
+.hero-enter-delay-3 {
+  animation: hero-reveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) 210ms both;
+}
+
+.data-packet {
+  stroke-dasharray: 10 54;
+  animation: packet-flow 1.8s linear infinite;
+}
+
+.data-packet-fast {
+  stroke-dasharray: 14 50;
+  animation: packet-flow 1.25s linear infinite;
+}
+
+.data-packet-reverse {
+  stroke-dasharray: 10 54;
+  animation: packet-flow-reverse 1.9s linear infinite;
+}
+
+.core-glow-pulse {
+  animation: core-pulse 3.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-enter,
+  .hero-enter-delay-1,
+  .hero-enter-delay-2,
+  .hero-enter-delay-3,
+  .data-packet,
+  .data-packet-fast,
+  .data-packet-reverse,
+  .core-glow-pulse {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
