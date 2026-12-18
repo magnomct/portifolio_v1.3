@@ -63,18 +63,25 @@ export function IsometricTopology({
 }: IsometricTopologyProps) {
   return (
     <div className="relative aspect-[4/3] w-full select-none">
-      {/* High-detail Model 1 3D Isometric Mesh artwork blended seamlessly into canvas */}
-      <img
-        src="/images/hero-isometric-mesh.jpg"
-        alt={ariaLabel}
-        className="h-full w-full object-contain mix-blend-lighten"
-        style={{
-          maskImage:
-            'radial-gradient(ellipse 74% 72% at 50% 50%, black 56%, transparent 98%)',
-          WebkitMaskImage:
-            'radial-gradient(ellipse 74% 72% at 50% 50%, black 56%, transparent 98%)',
-        }}
-      />
+      {/* High-detail Model 1 3D Isometric Mesh artwork (70 KB WebP + JPG fallback) */}
+      <picture>
+        <source srcSet="/images/hero-isometric-mesh.webp" type="image/webp" />
+        <img
+          src="/images/hero-isometric-mesh.jpg"
+          alt={ariaLabel}
+          width={1152}
+          height={864}
+          fetchPriority="high"
+          decoding="async"
+          className="h-full w-full object-contain mix-blend-lighten"
+          style={{
+            maskImage:
+              'radial-gradient(ellipse 74% 72% at 50% 50%, black 56%, transparent 98%)',
+            WebkitMaskImage:
+              'radial-gradient(ellipse 74% 72% at 50% 50%, black 56%, transparent 98%)',
+          }}
+        />
+      </picture>
 
       {/* Interactive animated data-transfer overlay aligned to the 3D artwork */}
       <svg
@@ -125,7 +132,7 @@ export function IsometricTopology({
           );
         })}
 
-        {/* Clickable isometric node hotspots with subtle active highlight */}
+        {/* Clickable isometric node hotspots with subtle active highlight and keyboard focus ring */}
         {HOTSPOTS.map((node) => {
           const isActive = node.layerId === activeLayerId;
           const color = node.tone === 'gold' ? '#f5b942' : '#34eac8';
@@ -137,6 +144,7 @@ export function IsometricTopology({
               onClick={() => onSelectLayer(node.layerId)}
               role="button"
               tabIndex={0}
+              aria-pressed={isActive}
               aria-label={node.label}
               onKeyDown={(event) => {
                 if (event.key === 'Enter' || event.key === ' ') {
@@ -144,14 +152,14 @@ export function IsometricTopology({
                   onSelectLayer(node.layerId);
                 }
               }}
-              className="cursor-pointer outline-none"
+              className="svg-node-focus cursor-pointer"
             >
               {/* Generous invisible hit diamond over the 3D tile */}
               <polygon
                 points="0,-48 76,0 0,48 -76,0"
                 fill="transparent"
               />
-              {/* Crisp luminous active ring matching the tile perspective */}
+              {/* Crisp luminous active & keyboard focus-visible ring */}
               <polygon
                 points="0,-42 70,0 0,42 -70,0"
                 fill={color}
@@ -160,7 +168,7 @@ export function IsometricTopology({
                 strokeWidth={isActive ? 2 : 0}
                 strokeOpacity={isActive ? 0.85 : 0}
                 filter={isActive ? filter : undefined}
-                className="transition-[fill-opacity,stroke-opacity] duration-200 ease-out"
+                className="svg-focus-ring transition-[fill-opacity,stroke-opacity] duration-200 ease-out"
               />
             </g>
           );

@@ -3,6 +3,7 @@ import type { PortfolioContent } from '@/types';
 export const portfolioEn: PortfolioContent = {
   nav: {
     brand: 'Carlos Magno',
+    skipToContent: 'Skip to main content',
     links: [
       { href: '#impacto', label: 'Impact' },
       { href: '#case-rag', label: 'SRE Agent' },
@@ -25,7 +26,7 @@ export const portfolioEn: PortfolioContent = {
         tools: 'AWS · Oracle Cloud (OCI) · Azure · Huawei Cloud · GCP',
         outcome:
           'Standardized architecture across 5 cloud providers, matching each workload to the right platform and cost profile.',
-        metrics: '5 providers in practice · 2 OCI 2026 certifications',
+        metrics: '5 providers in practice · AWS + 2x OCI Certified 2026',
       },
       {
         id: 'k8s-iac',
@@ -164,9 +165,10 @@ export const portfolioEn: PortfolioContent = {
     cloudPlatforms: [
       {
         name: 'AWS',
-        scope: 'Compute, networking, security, and IaC',
+        scope: 'AWS CLF-C02 Certified (2026)',
         description:
           'EC2, IAM, S3, RDS, Lambda, and CloudWatch across 4 structured training tracks from 2022 to 2026 with real migration and automation labs.',
+        highlight: 'AWS Certified Cloud Practitioner (CLF-C02) · Issued Dec 16, 2026',
       },
       {
         name: 'Oracle Cloud (OCI)',
@@ -269,6 +271,12 @@ export const portfolioEn: PortfolioContent = {
     certifications: [
       {
         status: 'issued',
+        title: 'AWS Certified Cloud Practitioner (CLF-C02)',
+        issuer: 'Amazon Web Services · Issued Dec 16, 2026, valid until Dec 2029',
+        details: 'AWS cloud fundamentals, shared responsibility security model, global infrastructure, and cost governance.',
+      },
+      {
+        status: 'issued',
         title: 'Oracle Cloud Infrastructure Certified AI Foundations Associate',
         issuer: 'Oracle University · Issued Sep 2026, valid until Sep 2028',
         details: 'AI, machine learning, and generative AI services on OCI.',
@@ -354,9 +362,9 @@ export const portfolioEn: PortfolioContent = {
       {
         year: '2026',
         intensity: 100,
-        title: 'sre_rag_agent v5.0 and OCI certifications',
+        title: 'sre_rag_agent v5.0 and AWS + OCI certifications',
         description:
-          'Earned OCI AI Foundations and OCI Foundations 2026 certifications; shipped sre_rag_agent v5.0 with OODA agent, pgvector HNSW, Linux cgroups chaos, KEDA, OpenTelemetry, and Argo CD.',
+          'Earned AWS Cloud Practitioner (CLF-C02), OCI AI Foundations, and OCI Foundations 2026 certifications; shipped sre_rag_agent v5.0 with OODA agent, pgvector HNSW, Linux cgroups chaos, KEDA, OpenTelemetry, and Argo CD.',
         highlight: true,
       },
     ],

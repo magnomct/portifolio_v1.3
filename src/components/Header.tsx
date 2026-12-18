@@ -1,12 +1,16 @@
 import { useEffect, useState } from 'react';
+import { useActiveSection } from '@/hooks/useActiveSection';
 import { useLanguage } from '@/hooks/useLanguage';
 import { usePortfolioContent } from '@/hooks/usePortfolioData';
 import { cn } from '@/lib/utils';
+
+const SECTION_IDS = ['impacto', 'case-rag', 'stack', 'credenciais', 'contato'];
 
 export function Header() {
   const { lang, setLang } = useLanguage();
   const { nav } = usePortfolioContent();
   const [scrolled, setScrolled] = useState(false);
+  const activeSection = useActiveSection(SECTION_IDS);
 
   useEffect(() => {
     const onScroll = () => {
@@ -19,6 +23,7 @@ export function Header() {
 
   return (
     <header
+      style={{ paddingTop: 'env(safe-area-inset-top)' }}
       className={cn(
         'fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-200 ease-out',
         scrolled
@@ -26,10 +31,10 @@ export function Header() {
           : 'bg-transparent border-b border-transparent'
       )}
     >
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-5 md:h-16 md:px-8">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 md:px-8">
         <a
           href="#top"
-          className="inline-flex items-center gap-2.5 text-brand-mark text-ink whitespace-nowrap transition-colors duration-200 ease-out hover:text-accent"
+          className="inline-flex min-h-[44px] items-center gap-2.5 text-brand-mark text-ink whitespace-nowrap transition-colors duration-200 ease-out hover:text-accent"
         >
           <svg
             width="20"
@@ -50,18 +55,34 @@ export function Header() {
         </a>
 
         <nav aria-label="Primary navigation" className="hidden items-center gap-7 md:flex">
-          {nav.links.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="text-meta font-medium text-muted whitespace-nowrap transition-colors duration-200 ease-out hover:text-ink"
-            >
-              {item.label}
-            </a>
-          ))}
+          {nav.links.map((item) => {
+            const sectionId = item.href.replace('#', '');
+            const isCurrent = activeSection === sectionId;
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                aria-current={isCurrent ? 'location' : undefined}
+                className={cn(
+                  'inline-flex min-h-[44px] items-center border-b-2 text-meta font-medium whitespace-nowrap transition-[color,border-color] duration-200 ease-out',
+                  isCurrent
+                    ? 'border-accent text-ink'
+                    : 'border-transparent text-muted hover:text-ink'
+                )}
+              >
+                {item.label}
+              </a>
+            );
+          })}
           <a
             href="#contato"
-            className="text-meta font-medium text-accent whitespace-nowrap transition-colors duration-200 ease-out hover:text-accent-hover"
+            aria-current={activeSection === 'contato' ? 'location' : undefined}
+            className={cn(
+              'inline-flex min-h-[44px] items-center border-b-2 text-meta font-medium whitespace-nowrap transition-[color,border-color] duration-200 ease-out',
+              activeSection === 'contato'
+                ? 'border-accent text-accent-hover'
+                : 'border-transparent text-accent hover:text-accent-hover'
+            )}
           >
             {nav.contactLabel}
           </a>
@@ -70,7 +91,7 @@ export function Header() {
         <div className="flex items-center gap-3">
           <a
             href="#contato"
-            className="text-meta font-medium text-accent whitespace-nowrap transition-colors duration-200 ease-out hover:text-accent-hover md:hidden"
+            className="inline-flex min-h-[44px] items-center px-1 text-meta font-medium text-accent whitespace-nowrap transition-colors duration-200 ease-out hover:text-accent-hover md:hidden"
           >
             {nav.contactLabel}
           </a>
@@ -85,7 +106,7 @@ export function Header() {
               onClick={() => setLang('pt-BR')}
               aria-pressed={lang === 'pt-BR'}
               className={cn(
-                'px-2.5 py-1 text-meta font-medium transition-[background-color,color] duration-200 ease-out',
+                'inline-flex min-h-[38px] min-w-[40px] items-center justify-center px-2.5 text-meta font-medium transition-[background-color,color] duration-200 ease-out',
                 lang === 'pt-BR'
                   ? 'bg-accent text-accent-ink'
                   : 'text-muted hover:text-ink'
@@ -98,7 +119,7 @@ export function Header() {
               onClick={() => setLang('en')}
               aria-pressed={lang === 'en'}
               className={cn(
-                'px-2.5 py-1 text-meta font-medium transition-[background-color,color] duration-200 ease-out',
+                'inline-flex min-h-[38px] min-w-[40px] items-center justify-center px-2.5 text-meta font-medium transition-[background-color,color] duration-200 ease-out',
                 lang === 'en'
                   ? 'bg-accent text-accent-ink'
                   : 'text-muted hover:text-ink'

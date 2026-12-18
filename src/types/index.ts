@@ -79,6 +79,7 @@ export interface ContactChannel {
 export interface PortfolioContent {
   nav: {
     brand: string;
+    skipToContent: string;
     links: { href: string; label: string }[];
     contactLabel: string;
   };

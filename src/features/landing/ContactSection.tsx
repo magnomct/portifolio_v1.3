@@ -39,7 +39,7 @@ export function ContactSection() {
             {contact.channels.map((channel) => (
               <div
                 key={channel.label}
-                className="flex flex-wrap items-center justify-between gap-2 py-4"
+                className="flex min-h-[52px] flex-wrap items-center justify-between gap-2 py-3"
               >
                 <span className="text-meta font-medium text-muted">
                   {channel.label}
@@ -49,7 +49,7 @@ export function ContactSection() {
                     href={channel.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 font-mono text-meta text-ink transition-colors duration-200 ease-out hover:text-accent"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 font-mono text-meta text-ink [overflow-wrap:anywhere] transition-colors duration-200 ease-out hover:text-accent"
                   >
                     <span>{channel.value}</span>
                     <ArrowUpRight className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />

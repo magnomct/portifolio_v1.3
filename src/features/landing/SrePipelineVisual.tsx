@@ -138,6 +138,7 @@ export function SrePipelineVisual({
               onClick={() => onSelectStep(stage.id)}
               role="button"
               tabIndex={0}
+              aria-pressed={isActive}
               aria-label={`${stage.title}: ${stage.sub}`}
               onKeyDown={(event) => {
                 if (event.key === 'Enter' || event.key === ' ') {
@@ -145,7 +146,7 @@ export function SrePipelineVisual({
                   onSelectStep(stage.id);
                 }
               }}
-              className="cursor-pointer outline-none"
+              className="svg-node-focus cursor-pointer"
             >
               <rect
                 x="-88"
@@ -158,6 +159,7 @@ export function SrePipelineVisual({
                 strokeOpacity={isActive ? 1 : 0.35}
                 strokeWidth={isActive ? 1.8 : 1}
                 filter={isActive ? filter : undefined}
+                className="svg-focus-ring"
               />
               <circle cx="-72" cy="-12" r="3.5" fill={color} />
               <text

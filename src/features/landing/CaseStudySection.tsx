@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { usePortfolioContent } from '@/hooks/usePortfolioData';
 import { SrePipelineVisual } from '@/features/landing/SrePipelineVisual';
+import { handleTablistKeyDown } from '@/lib/tablist';
 import { cn } from '@/lib/utils';
 
 export function CaseStudySection() {
@@ -10,6 +11,7 @@ export function CaseStudySection() {
 
   const activeStep =
     caseStudy.steps.find((step) => step.id === activeStepId) ?? caseStudy.steps[0];
+  const stepIds = caseStudy.steps.map((step) => step.id);
 
   return (
     <section
@@ -23,7 +25,7 @@ export function CaseStudySection() {
             <p className="mt-4 text-body-base text-muted">
               {caseStudy.description}
             </p>
-            <p className="mt-3 font-mono text-meta tabular-nums text-accent">
+            <p className="mt-3 font-mono text-meta tabular-nums text-accent [overflow-wrap:anywhere]">
               {caseStudy.repoMeta}
             </p>
           </div>
@@ -64,9 +66,19 @@ export function CaseStudySection() {
                     type="button"
                     role="tab"
                     id={`rag-tab-${step.id}`}
+                    tabIndex={selected ? 0 : -1}
                     aria-selected={selected}
                     aria-controls={`rag-panel-${step.id}`}
                     onClick={() => setActiveStepId(step.id)}
+                    onKeyDown={(event) =>
+                      handleTablistKeyDown(
+                        event,
+                        stepIds,
+                        step.id,
+                        setActiveStepId,
+                        'rag-tab-'
+                      )
+                    }
                     className={cn(
                       'min-h-[44px] border-r border-b border-line px-3 py-2.5 text-left text-meta font-medium transition-[background-color,color] duration-200 ease-out last:border-r-0 sm:border-b-0',
                       selected

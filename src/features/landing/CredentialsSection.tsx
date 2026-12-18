@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Clock } from 'lucide-react';
 import { usePortfolioContent } from '@/hooks/usePortfolioData';
+import { handleTablistKeyDown } from '@/lib/tablist';
 import { cn } from '@/lib/utils';
 
 export function CredentialsSection() {
@@ -12,6 +13,7 @@ export function CredentialsSection() {
   const activeMilestone =
     credentials.milestones.find((item) => item.year === selectedYear) ??
     credentials.milestones[credentials.milestones.length - 1];
+  const milestoneYears = credentials.milestones.map((item) => item.year);
 
   return (
     <section
@@ -67,22 +69,18 @@ export function CredentialsSection() {
                   <td className="py-4 text-right whitespace-nowrap">
                     <span
                       className={cn(
-                        'inline-flex items-center gap-2 font-mono text-meta font-medium',
+                        'inline-flex items-center gap-1.5 font-mono text-meta font-medium',
                         cert.status === 'issued'
                           ? 'text-accent'
                           : 'text-status-amber'
                       )}
                     >
-                      <span
-                        aria-hidden="true"
-                        className={cn(
-                          'h-2 w-2 rounded-full',
-                          cert.status === 'issued'
-                            ? 'bg-accent'
-                            : 'bg-status-amber'
-                        )}
-                      />
-                      {credentials.statusLabels[cert.status]}
+                      {cert.status === 'issued' ? (
+                        <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      ) : (
+                        <Clock className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      )}
+                      <span>{credentials.statusLabels[cert.status]}</span>
                     </span>
                   </td>
                 </tr>
@@ -111,10 +109,21 @@ export function CredentialsSection() {
                     type="button"
                     role="tab"
                     id={`year-tab-${milestone.year}`}
+                    tabIndex={selected ? 0 : -1}
                     aria-selected={selected}
                     aria-controls={`year-panel-${milestone.year}`}
+                    aria-label={`${milestone.year}: ${milestone.title}`}
                     onClick={() => setSelectedYear(milestone.year)}
-                    className="group flex flex-col items-center gap-2.5 focus-visible:outline-accent"
+                    onKeyDown={(event) =>
+                      handleTablistKeyDown(
+                        event,
+                        milestoneYears,
+                        milestone.year,
+                        setSelectedYear,
+                        'year-tab-'
+                      )
+                    }
+                    className="group flex min-h-[44px] flex-col items-center gap-2.5 focus-visible:outline-accent"
                   >
                     <div className="flex h-28 w-full items-end">
                       <span

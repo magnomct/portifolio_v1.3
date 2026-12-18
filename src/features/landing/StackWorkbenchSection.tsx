@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { usePortfolioContent } from '@/hooks/usePortfolioData';
+import { handleTablistKeyDown } from '@/lib/tablist';
 import { cn } from '@/lib/utils';
 
 type StackTabId = 'cloud' | 'devops' | 'ai';
+const STACK_TAB_IDS: readonly StackTabId[] = ['cloud', 'devops', 'ai'];
 
 export function StackWorkbenchSection() {
   const { stack } = usePortfolioContent();
@@ -36,9 +38,19 @@ export function StackWorkbenchSection() {
                   type="button"
                   role="tab"
                   id={`stack-tab-${tab.id}`}
+                  tabIndex={selected ? 0 : -1}
                   aria-selected={selected}
                   aria-controls={`stack-panel-${tab.id}`}
                   onClick={() => setActiveTab(tab.id)}
+                  onKeyDown={(event) =>
+                    handleTablistKeyDown(
+                      event,
+                      STACK_TAB_IDS,
+                      tab.id,
+                      setActiveTab,
+                      'stack-tab-'
+                    )
+                  }
                   className={cn(
                     'min-h-[44px] border-r border-line px-3 py-2.5 text-center text-meta font-medium transition-[background-color,color] duration-200 ease-out last:border-r-0 md:shrink-0 md:px-5 md:whitespace-nowrap',
                     selected

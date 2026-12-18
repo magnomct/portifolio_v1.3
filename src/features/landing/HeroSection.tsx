@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { usePortfolioContent } from '@/hooks/usePortfolioData';
 import { IsometricTopology } from '@/features/landing/IsometricTopology';
+import { handleTablistKeyDown } from '@/lib/tablist';
 import { cn } from '@/lib/utils';
 
 export function HeroSection() {
@@ -10,6 +11,7 @@ export function HeroSection() {
 
   const activeLayer =
     hero.layers.find((layer) => layer.id === activeLayerId) ?? hero.layers[0];
+  const layerIds = hero.layers.map((layer) => layer.id);
 
   return (
     <section
@@ -86,9 +88,19 @@ export function HeroSection() {
                   type="button"
                   role="tab"
                   id={`hero-tab-${layer.id}`}
+                  tabIndex={selected ? 0 : -1}
                   aria-selected={selected}
                   aria-controls={`hero-panel-${layer.id}`}
                   onClick={() => setActiveLayerId(layer.id)}
+                  onKeyDown={(event) =>
+                    handleTablistKeyDown(
+                      event,
+                      layerIds,
+                      layer.id,
+                      setActiveLayerId,
+                      'hero-tab-'
+                    )
+                  }
                   className={cn(
                     'min-h-[44px] border-r border-b border-line px-3.5 py-2.5 text-left text-meta font-medium transition-[background-color,color,border-color] duration-200 ease-out last:border-r-0 sm:border-b-0 sm:px-5 sm:py-3',
                     selected
