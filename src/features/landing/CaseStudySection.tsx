@@ -28,6 +28,17 @@ export function CaseStudySection() {
             <p className="mt-3 font-mono text-meta tabular-nums text-accent [overflow-wrap:anywhere]">
               {caseStudy.repoMeta}
             </p>
+            <p className="mt-1.5">
+              <a
+                href={caseStudy.dockerHubHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-mono text-meta text-muted [overflow-wrap:anywhere] transition-colors duration-200 ease-out hover:text-accent"
+              >
+                <span>{caseStudy.dockerHubLabel}</span>
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
+              </a>
+            </p>
           </div>
 
           <div className="shrink-0">

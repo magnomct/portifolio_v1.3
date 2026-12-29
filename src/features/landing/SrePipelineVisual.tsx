@@ -7,10 +7,10 @@ interface SrePipelineVisualProps {
 }
 
 const STAGES = [
-  { id: 'ooda', title: 'OODA Agent', sub: 'Alertmanager · HITL', x: 118, y: 82, tone: 'gold' as const },
-  { id: 'rag', title: 'Hybrid RAG', sub: 'pgvector · BM25 · <30ms', x: 382, y: 82, tone: 'cyan' as const },
-  { id: 'chaos', title: 'Chaos & SLOs', sub: 'cgroups · 60s Safety', x: 118, y: 222, tone: 'cyan' as const },
-  { id: 'secops', title: 'Cloud & SecOps', sub: 'KEDA · OTel · mTLS', x: 382, y: 222, tone: 'gold' as const },
+  { id: 'ooda', title: 'OODA & GitOps', sub: 'ArgoCD · Guardrails', x: 118, y: 82, tone: 'gold' as const },
+  { id: 'rag', title: 'Hybrid RAG', sub: 'MRR 1.0 · <30ms', x: 382, y: 82, tone: 'cyan' as const },
+  { id: 'chaos', title: 'Chaos & CB', sub: 'cgroups · 30s CB', x: 118, y: 222, tone: 'cyan' as const },
+  { id: 'secops', title: 'Zero-Trust', sub: 'Istio mTLS · KEDA', x: 382, y: 222, tone: 'gold' as const },
 ];
 
 const PIPELINE_FLOWS = [
@@ -93,10 +93,10 @@ export function SrePipelineVisual({
           );
         })}
 
-        {/* Central Redis Pub/Sub SSE Bus */}
+        {/* Central Redis 7 Pub/Sub SSE & Circuit Breaker Hub */}
         <g transform="translate(250, 152)">
           <polygon
-            points="0,-24 44,0 0,24 -44,0"
+            points="0,-26 48,0 0,26 -48,0"
             fill="#0d2238"
             stroke="#34eac8"
             strokeOpacity="0.7"
@@ -104,14 +104,14 @@ export function SrePipelineVisual({
           />
           <text
             x="0"
-            y="-1"
+            y="-2"
             textAnchor="middle"
             fill="#34eac8"
             fontSize="9.5"
             fontWeight="700"
             fontFamily="JetBrains Mono, monospace"
           >
-            REDIS
+            REDIS 7
           </text>
           <text
             x="0"
@@ -121,7 +121,7 @@ export function SrePipelineVisual({
             fontSize="8.5"
             fontFamily="JetBrains Mono, monospace"
           >
-            SSE BUS
+            SSE · CB
           </text>
         </g>
 

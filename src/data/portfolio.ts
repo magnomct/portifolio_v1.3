@@ -31,26 +31,26 @@ export const portfolioPt: PortfolioContent = {
       {
         id: 'k8s-iac',
         label: 'Kubernetes & IaC',
-        tools: 'Terraform · Ansible · Kubernetes · EKS · KEDA · Argo CD',
+        tools: 'Terraform · Helm · Kubernetes · EKS · KEDA · Argo CD',
         outcome:
-          'Infraestrutura versionada sem drift de configuração e entregas GitOps com rollback seguro e auditável.',
-        metrics: 'Zero deploy manual · Infraestrutura reproduzível',
+          'Infraestrutura versionada sem drift de configuração, GitOps declarativo e autoscaling orientado a SLIs.',
+        metrics: 'Zero deploy manual · Istio STRICT mTLS & PSS Restricted',
       },
       {
         id: 'observability',
         label: 'Observabilidade',
-        tools: 'OpenTelemetry · Jaeger · Prometheus · Grafana · ELK Stack',
+        tools: 'OpenTelemetry · Jaeger · Prometheus · Grafana · Alertmanager',
         outcome:
-          'Métricas, logs estruturados e tracing distribuído para detectar anomalias antes de impactar o usuário.',
+          'Métricas, logs estruturados e tracing distribuído conectados a alertas closed-loop antes do impacto ao usuário.',
         metrics: '12+ anos operando ambientes críticos de telecom e TI',
       },
       {
         id: 'ai-ops',
         label: 'IA Ops',
-        tools: 'sre_rag_agent v5.0 · OODA Agent · pgvector · BM25 · FlashRank',
+        tools: 'sre_rag_agent v5.0.1 · OODA Agent · pgvector · BM25 · FlashRank',
         outcome:
-          'Agente SRE autônomo com RAG híbrido (< 30ms), Chaos Engineering no kernel Linux e triagem closed-loop.',
-        metrics: 'Well-Architected 9.65/10 · 100% Hit Rate@K · Open Source',
+          'Agente SRE autônomo com correlação ArgoCD, guardrails LLM, RAG híbrido (< 30ms) e Chaos no kernel Linux.',
+        metrics: 'Well-Architected 9.65/10 · MRR 1.000 · 84/84 Tests',
       },
     ],
   },
@@ -68,7 +68,7 @@ export const portfolioPt: PortfolioContent = {
       {
         id: 'drift',
         challenge: 'Infraestrutura multicloud sem padrão',
-        approach: 'Terraform e Ansible',
+        approach: 'Terraform, Helm e Ansible',
         solution:
           'Infraestrutura como código criando consistência entre AWS, OCI e Azure, eliminando drift de configuração e setups manuais.',
       },
@@ -77,7 +77,7 @@ export const portfolioPt: PortfolioContent = {
         challenge: 'Deploys manuais e arriscados',
         approach: 'CI/CD com GitOps',
         solution:
-          'Pipelines com GitHub Actions, GitLab CI e Argo CD garantindo mudanças rastreáveis, revisadas e com rollback seguro.',
+          'Pipelines com GitHub Actions, GitLab CI e Argo CD garantindo mudanças rastreáveis, correlação causal e rollback seguro.',
       },
       {
         id: 'visibility',
@@ -89,7 +89,7 @@ export const portfolioPt: PortfolioContent = {
       {
         id: 'scale',
         challenge: 'Operação que não escala com o time',
-        approach: 'Agentes SRE autônomos',
+        approach: 'Agentes SRE com guardrails',
         solution:
           'Automação operacional com agentes OODA, RAG híbrido e aprovações Human-in-the-Loop removendo tarefas repetitivas do plantão.',
       },
@@ -98,68 +98,71 @@ export const portfolioPt: PortfolioContent = {
   caseStudy: {
     heading: 'Agente SRE autônomo com RAG híbrido e Chaos no kernel.',
     description:
-      'Meu projeto principal em código aberto (sre_rag_agent v5.0): um laboratório completo de engenharia SRE que combina triagem autônoma no ciclo OODA, busca vetorial híbrida em PostgreSQL pgvector, injeção real de falhas em cgroups Linux e governança estrita em Kubernetes.',
+      'Meu projeto principal em código aberto (sre_rag_agent v5.0.1): plataforma enterprise de engenharia SRE unindo triagem autônoma OODA, correlação causal de deploys ArgoCD, RAG híbrido em pgvector, injeção real de falhas em cgroups Linux e hardening Zero-Trust em Kubernetes.',
     repoCtaLabel: 'Ver sre_rag_agent no GitHub',
     repoHref: 'https://github.com/magnomct/sre_rag_agent',
-    repoMeta: 'github.com/magnomct/sre_rag_agent · v5.0 · Well-Architected 9.65/10',
+    repoMeta: 'github.com/magnomct/sre_rag_agent · v5.0.1 · Well-Architected 9.65/10 · 84/84 Tests',
+    dockerHubLabel: 'Docker Hub: carlosmagnogcs/sre-rag-api:5.0.1 (387 MB CPU-only)',
+    dockerHubHref: 'https://hub.docker.com/r/carlosmagnogcs/sre-rag-api',
     imageAlt:
-      'Representação arquitetural de nós de computação em nuvem e indexação vetorial conectados por feixes ópticos ciano sobre superfície azul-marinho.',
+      'Diagrama interativo de fluxo de dados do sre_rag_agent v5.0.1 conectando OODA Agent, Hybrid RAG, Chaos & Resiliência e Zero-Trust & KEDA ao barramento Redis 7 SSE.',
     steps: [
       {
         id: 'ooda',
-        label: 'Agente OODA',
-        title: 'Triagem autônoma com ferramentas reais e aprovação humana',
+        label: 'OODA & GitOps',
+        title: 'Triagem closed-loop com correlação ArgoCD e guardrails LLM',
         description:
-          'Ciclo fechado Observe, Orient, Decide e Act acionado via Alertmanager, com tool calling nativo (Prometheus, eventos Kubernetes, runbooks e mitigação), aprovações HITL e streaming de raciocínio via SSE e Redis Pub/Sub.',
-        component: 'FastAPI · OODA Loop · Alertmanager · Redis SSE',
+          'Alertmanager aciona o ciclo OODA com deduplicação por fingerprint e correlação causal de deploys ArgoCD (HMAC-SHA256). Adaptador plugável Ollama/OpenAI protegido por whitelist determinística, gate HITL persistente e re-indexação contínua de Postmortems.',
+        component: 'FastAPI · Alertmanager · ArgoCD HMAC · Ollama Guardrails · HITL',
       },
       {
         id: 'rag',
         label: 'RAG Híbrido',
-        title: 'Recuperação em 3 estágios abaixo de 30ms',
+        title: 'Recuperação em 3 estágios abaixo de 30ms com MRR 1.000',
         description:
-          'Busca semântica densa em PostgreSQL 15 pgvector HNSW (< 2ms) combinada com busca lexical BM25Okapi via RRF (k=60) e re-ranking neural com FlashRank Cross-Encoder sobre runbooks e postmortems.',
-        component: 'pgvector HNSW · BM25Okapi · FlashRank · MiniLM',
+          'Busca semântica densa em PostgreSQL 15 pgvector HNSW (< 2ms) combinada com BM25Okapi técnico (exit_code=137, hashes e nomes de pods) via RRF (k=60) e re-ranking neural FlashRank sobre 16 runbooks e postmortems históricos.',
+        component: 'pgvector HNSW · Tech BM25 · FlashRank · 14 SRE-Eval Scenarios',
       },
       {
         id: 'chaos',
-        label: 'Chaos & SLOs',
-        title: 'Injeção real de falhas no kernel Linux com trava de segurança',
+        label: 'Chaos & Resiliência',
+        title: 'Falhas reais no kernel Linux e circuit breaker auto-recuperável',
         description:
-          'Testes de resiliência reais em cgroups (stress-ng OOM, CFS CPU throttle e latência de rede tc netem) protegidos por Dead Man Switch obrigatório de 60s, somados ao cálculo ao vivo de SLOs e burn rate de Error Budget.',
-        component: 'Linux cgroups · stress-ng · tc netem · SLO Burn Rate',
+          'Injeção controlada em cgroups v2 (stress-ng OOM, CFS CPU throttle e latência tc netem) protegida por Dead Man Switch de 60s, somada ao circuit breaker auto-recuperável do Redis (cooldown 30s) e cálculo ao vivo de SLO Burn Rate.',
+        component: 'Linux cgroups · tc netem · Redis CB 30s · SLO Burn Rate',
       },
       {
         id: 'secops',
-        label: 'Cloud & SecOps',
-        title: 'Kubernetes endurecido, tracing 3D e imagem 70% menor',
+        label: 'Zero-Trust & KEDA',
+        title: 'Mesh STRICT mTLS, KEDA anti-5xx e StatefulSets endurecidos',
         description:
-          'Deploy declarativo com Helm, Terraform, Argo CD e KEDA por SLIs, tracing OpenTelemetry + Jaeger, Pod Security Standards (Restricted), STRICT mTLS, External Secrets (Vault/AWS SM) e build multi-stage CPU-only de 387 MB.',
-        component: 'Kubernetes · Helm · KEDA · OTel · PSS Restricted',
+          'Helm v0.5.1, Terraform OCI OKE e Argo CD com KEDA PromQL protegido contra loops de erro HTTP 5xx (status_code!~"5.."), Istio STRICT mTLS seletivo compatível com cert-manager ACME, ESO/Vault e PSS Restricted na API, PostgreSQL e Redis.',
+        component: 'Helm v0.5.1 · Istio mTLS · KEDA !5xx · cert-manager · PSS Restricted',
       },
     ],
     stackHeading: 'Arquitetura e stack do projeto',
     stackItems: [
-      'Python 3.12, FastAPI ASGI, PostgreSQL 15 (pgvector HNSW) e Redis',
-      'Kubernetes, Helm, Terraform, Argo CD e autoscaling KEDA orientado a SLIs',
-      'OpenTelemetry, Jaeger, Prometheus, Alertmanager e logs JSON correlacionados',
-      'PSS Restricted, NetworkPolicies zero-trust, STRICT mTLS, ESO/Vault e Trivy',
+      'Python 3.12, FastAPI ASGI multi-worker, PostgreSQL 15 (pgvector HNSW) e Redis 7 (Pub/Sub + CB 30s)',
+      'Kubernetes (Kind / OCI OKE), Helm 3 (v0.5.1), Terraform OCI, Argo CD HMAC e KEDA PromQL anti-5xx',
+      'OpenTelemetry (OTLP/gRPC), Jaeger, Prometheus, Alertmanager, Grafana e logs JSON correlacionados',
+      'Istio STRICT mTLS seletivo, cert-manager ACME, ESO/Vault, SealedSecrets, PSS Restricted e Trivy',
     ],
-    outcomesHeading: 'Resultados e benchmarks verificados',
+    outcomesHeading: 'Benchmarks e hardening v5.0.1 verificados',
     outcomesItems: [
-      'Avaliação Cloud Well-Architected v4.0 de 9.65/10 nos 6 pilares (9.9 em Reliability)',
-      '100% Hit Rate@K, 0.925 MRR e 100% Safety Score no benchmark automatizado de RAG',
-      'Redução de mais de 70% na imagem Docker com PyTorch CPU-only (387 MB comprimida)',
-      '16 cenários reais de produção, 12/12 auditorias de segurança SEC-001 a SEC-008',
+      'Avaliação Cloud Well-Architected v5.0 de 9.65/10 nos 6 pilares (9.9 em Reliability, 9.8 em Security)',
+      '100% Hit Rate@K, 1.000 MRR, 80% Context Precision e 85.2/100 Composite Score em 14 cenários SRE-Eval',
+      '84/84 testes pytest (incluindo OpenAPI 3.x Contract Fuzzing e políticas Helm v5) + 12/12 auditorias SEC-008',
+      'Imagem publicada no Docker Hub (carlosmagnogcs/sre-rag-api:5.0.1) com 387 MB CPU-only e 0 CVEs no Trivy',
     ],
   },
   stack: {
     heading: 'Cinco nuvens e uma stack pronta para produção.',
     description:
-      'Experiência prática em múltiplos provedores combinada com ferramentas consolidadas de orquestração, entrega contínua, observabilidade e automação com IA.',
+      'Experiência prática em múltiplos provedores combinada com orquestração, entrega GitOps, segurança Zero-Trust, observabilidade e automação com IA.',
     tabs: {
       cloud: 'Plataformas Cloud',
-      devops: 'Stack DevOps & SRE',
+      devops: 'DevOps & SRE',
+      devsecops: 'DevSecOps & Zero-Trust',
       ai: 'IA em Operações',
     },
     cloudPlatforms: [
@@ -174,7 +177,7 @@ export const portfolioPt: PortfolioContent = {
         name: 'Oracle Cloud (OCI)',
         scope: 'Duas certificações oficiais 2026',
         description:
-          'Deploy de aplicações em OCI Compute, automação de infraestrutura e fundação sólida em serviços de nuvem e IA.',
+          'Deploy de aplicações em OCI Compute e clusters Kubernetes OCI OKE provisionados com Terraform, apoiados por fundação certificada em nuvem e IA.',
         highlight: 'OCI AI Foundations Associate e OCI Foundations Associate 2026',
       },
       {
@@ -205,41 +208,67 @@ export const portfolioPt: PortfolioContent = {
     devopsStack: [
       {
         title: 'Containers e Orquestração',
-        tools: ['Kubernetes', 'Docker', 'Karpenter', 'Amazon EKS', 'KEDA'],
+        tools: ['Kubernetes', 'Docker', 'Karpenter', 'Amazon EKS', 'OCI OKE', 'KEDA'],
         summary:
-          'Dimensionamento elástico de clusters por carga e SLIs, imagens enxutas multi-stage e workloads resilientes em produção.',
+          'Dimensionamento elástico de clusters por carga e SLIs (com proteção anti-5xx), imagens enxutas multi-stage e workloads resilientes.',
       },
       {
         title: 'Infraestrutura como Código',
-        tools: ['Terraform', 'Helm', 'Ansible'],
+        tools: ['Terraform', 'Helm 3', 'Ansible'],
         summary:
-          'Provisionamento declarativo multicloud, empacotamento seguro de releases e automação de configuração sem drift.',
+          'Provisionamento declarativo multicloud, charts endurecidos e automação de configuração sem drift.',
       },
       {
         title: 'CI/CD e GitOps',
         tools: ['GitHub Actions', 'GitLab CI', 'Argo CD', 'Kustomize'],
         summary:
-          'Pipelines automatizados com estado desejado em Git, reconciliação contínua, scans Trivy e rollback previsível.',
+          'Pipelines automatizados com estado desejado em Git, webhooks HMAC-SHA256, reconciliação contínua e rollback previsível.',
       },
       {
         title: 'Observabilidade 3D',
-        tools: ['OpenTelemetry', 'Jaeger', 'Prometheus', 'Grafana', 'ELK Stack', 'Zabbix'],
+        tools: ['OpenTelemetry', 'Jaeger', 'Prometheus', 'Alertmanager', 'Grafana', 'ELK Stack'],
         summary:
-          'Métricas, tracing distribuído, logs correlacionados e painéis focados em SLOs e Error Budgets.',
+          'Métricas RED/USE, tracing distribuído OTLP/gRPC, logs JSON correlacionados e painéis focados em SLOs e Error Budgets.',
+      },
+    ],
+    devsecopsStack: [
+      {
+        title: 'Service Mesh e TLS Automatizado',
+        stack: 'Istio (STRICT mTLS) · cert-manager ACME · NetworkPolicies',
+        description:
+          'Criptografia mútua seletiva entre pods, isolamento L3/L4 Zero-Trust e renovação preventiva de certificados TLS (720h) sem quebrar solvers HTTP-01.',
+      },
+      {
+        title: 'Gestão Corporativa de Segredos',
+        stack: 'External Secrets (ESO) · HashiCorp Vault · AWS SM · SealedSecrets',
+        description:
+          'Zero segredos em texto plano nos repositórios GitOps, autenticação HMAC-SHA256 em webhooks e comparação em tempo constante.',
+      },
+      {
+        title: 'Hardening de Workloads e Runtime',
+        stack: 'Kubernetes PSS Restricted · Non-Root StatefulSets · Nginx Anti-ReDoS',
+        description:
+          'Filesystem read-only, drop de todas as capabilities Linux, seccomp RuntimeDefault, cotas efêmeras e defesa perimetral no proxy reverso.',
+      },
+      {
+        title: 'Supply Chain e Auditoria Contínua',
+        stack: 'Trivy (0 CVEs) · Bandit · Ruff · OpenAPI Fuzzing · Pre-Commit',
+        description:
+          'Varredura contínua de vulnerabilidades em imagens e dependências, testes de contrato OpenAPI 3.x e gates automatizados de compliance (SEC-001 a SEC-008).',
       },
     ],
     aiCapabilities: [
       {
         title: 'Agente SRE OODA em produção',
-        stack: 'sre_rag_agent v5.0 · Tool Calling · HITL · Redis SSE',
+        stack: 'sre_rag_agent v5.0.1 · ArgoCD Correlation · Ollama/OpenAI · HITL',
         description:
-          'Triagem automatizada de incidentes integrada a Alertmanager, Prometheus e Kubernetes com aprovações humanas.',
+          'Triagem closed-loop ligada a Alertmanager, Prometheus e Kubernetes com guardrails determinísticos anti-alucinação e aprovações humanas.',
       },
       {
         title: 'RAG híbrido de baixa latência',
-        stack: 'pgvector HNSW · BM25Okapi · RRF · FlashRank',
+        stack: 'pgvector HNSW · Tech BM25Okapi · RRF · FlashRank · MRR 1.000',
         description:
-          'Recuperação densa e lexical combinadas com re-ranking neural e suite automatizada de avaliação (Hit Rate@K e MRR).',
+          'Busca densa e lexical técnica com re-ranking neural, re-indexação contínua de Postmortems e benchmark automatizado em 14 cenários.',
       },
       {
         title: 'Engenharia de agentes e automação',
@@ -362,9 +391,9 @@ export const portfolioPt: PortfolioContent = {
       {
         year: '2026',
         intensity: 100,
-        title: 'sre_rag_agent v5.0 e certificações AWS + OCI',
+        title: 'sre_rag_agent v5.0.1 e certificações AWS + OCI',
         description:
-          'Certificado AWS Cloud Practitioner (CLF-C02), OCI AI Foundations e OCI Foundations 2026; lançamento do sre_rag_agent v5.0 com agente OODA, pgvector HNSW, Chaos em cgroups, KEDA, OpenTelemetry e Argo CD.',
+          'Certificado AWS Cloud Practitioner (CLF-C02), OCI AI Foundations e OCI Foundations 2026; release v5.0.1 do sre_rag_agent no GitHub e Docker Hub com OODA + ArgoCD, MRR 1.000, Chaos em cgroups, KEDA anti-5xx e Istio STRICT mTLS.',
         highlight: true,
       },
     ],
@@ -375,7 +404,14 @@ export const portfolioPt: PortfolioContent = {
         handle: 'magnomct/sre_rag_agent',
         href: 'https://github.com/magnomct/sre_rag_agent',
         description:
-          'Agente SRE autônomo com RAG híbrido, Chaos Engineering no kernel Linux, OpenTelemetry, KEDA e compliance DevSecOps (9.65/10 Well-Architected).',
+          'Plataforma SRE v5.0.1 com agente OODA, RAG híbrido (MRR 1.000), Chaos no kernel, 84/84 testes e Well-Architected 9.65/10.',
+      },
+      {
+        platform: 'Docker Hub (Produção)',
+        handle: 'carlosmagnogcs/sre-rag-api:5.0.1',
+        href: 'https://hub.docker.com/r/carlosmagnogcs/sre-rag-api',
+        description:
+          'Imagem multi-stage CPU-only de 387 MB publicada por digest SHA-256, endurecida para PSS Restricted e verificada com 0 CVEs no Trivy.',
       },
       {
         platform: 'Medium',
@@ -405,6 +441,11 @@ export const portfolioPt: PortfolioContent = {
         label: 'Projeto Principal',
         value: 'github.com/magnomct/sre_rag_agent',
         href: 'https://github.com/magnomct/sre_rag_agent',
+      },
+      {
+        label: 'Docker Hub',
+        value: 'hub.docker.com/r/carlosmagnogcs/sre-rag-api',
+        href: 'https://hub.docker.com/r/carlosmagnogcs/sre-rag-api',
       },
       {
         label: 'GitHub',

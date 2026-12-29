@@ -203,7 +203,7 @@ export function CredentialsSection() {
           <h3 className="text-body-base font-semibold text-ink">
             {credentials.publicWorkHeading}
           </h3>
-          <div className="mt-5 grid gap-6 md:grid-cols-2 md:gap-10">
+          <div className="mt-5 grid gap-6 md:grid-cols-3 md:gap-8">
             {credentials.publicWork.map((work) => (
               <a
                 key={work.platform}
@@ -212,11 +212,11 @@ export function CredentialsSection() {
                 rel="noopener noreferrer"
                 className="group block border-t border-line pt-4 transition-[border-color] duration-200 ease-out hover:border-accent"
               >
-                <div className="flex items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-body-base font-semibold text-ink transition-colors duration-200 ease-out group-hover:text-accent">
                     {work.platform}
                   </span>
-                  <span className="inline-flex items-center gap-1.5 font-mono text-meta text-accent">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-meta text-accent [overflow-wrap:anywhere]">
                     {work.handle}
                     <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                   </span>

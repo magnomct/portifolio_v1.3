@@ -103,6 +103,8 @@ export interface PortfolioContent {
     repoCtaLabel: string;
     repoHref: string;
     repoMeta: string;
+    dockerHubLabel: string;
+    dockerHubHref: string;
     imageAlt: string;
     steps: ProjectStep[];
     stackHeading: string;
@@ -116,10 +118,12 @@ export interface PortfolioContent {
     tabs: {
       cloud: string;
       devops: string;
+      devsecops: string;
       ai: string;
     };
     cloudPlatforms: CloudPlatform[];
     devopsStack: DevOpsCategory[];
+    devsecopsStack: AIOperationCapability[];
     aiCapabilities: AIOperationCapability[];
   };
   credentials: {
